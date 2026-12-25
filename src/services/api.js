@@ -26,7 +26,6 @@ export const uploadModel = async (file, name, onUploadProgress) => {
   }
 
   const { data } = await api.post('/models/upload', formData, {
-    headers: { 'Content-Type': 'multipart/form-data' },
     onUploadProgress: (progressEvent) => {
       if (progressEvent.total && onUploadProgress) {
         const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
