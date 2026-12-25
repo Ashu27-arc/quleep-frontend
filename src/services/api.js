@@ -5,7 +5,7 @@ const API_BASE_URL =
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 60000,
+  timeout: 120000,
 });
 
 export const checkHealth = async () => {
@@ -26,6 +26,7 @@ export const uploadModel = async (file, name, onUploadProgress) => {
   }
 
   const { data } = await api.post('/models/upload', formData, {
+    timeout: 0,
     onUploadProgress: (progressEvent) => {
       if (progressEvent.total && onUploadProgress) {
         const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total);
