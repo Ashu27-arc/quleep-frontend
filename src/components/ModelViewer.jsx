@@ -248,7 +248,7 @@ const ModelViewer = ({
           <Environment preset="city" />
 
           <ViewerErrorBoundary resetKey={activeModel.fileUrl}>
-            <Suspense fallback={<LoadingIndicator />}>
+            <Suspense fallback={null}>
               <LoadedModel
                 url={activeModel.fileUrl}
                 wireframe={settings.wireframe}
